@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import FadeInImage from "./FadeInImage";
+import BookNowButton from "@/components/BookNowButton";
 
 export interface PackageType {
   name: string;
@@ -15,7 +16,7 @@ export interface PackageType {
 
 interface PackageCardProps {
   package: PackageType;
-  reverse?: boolean;
+  reverse?: boolean; // Reserved for alternating image/content layout orientations if needed later
 }
 
 export default function PackageCard({ package: pkg }: PackageCardProps) {
@@ -23,6 +24,7 @@ export default function PackageCard({ package: pkg }: PackageCardProps) {
 
   return (
     <div className="group bg-card border border-subtle rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow flex flex-col md:flex-row w-full min-h-80">
+      
       {/* Image Container: Image on top for mobile, image on side for desktop */}
       <div className="relative w-full h-64 md:h-auto md:w-2/5 min-h-60 overflow-hidden shrink-0">
         <FadeInImage
@@ -70,9 +72,13 @@ export default function PackageCard({ package: pkg }: PackageCardProps) {
           </ul>
         </div>
 
-        <button className="w-full sm:w-auto sm:px-8 bg-brand-orange hover:bg-orange-600 text-brand-white font-semibold py-3 rounded-full transition-colors text-sm md:text-base tracking-wide shadow-sm self-start">
-          Book Now
-        </button>
+        {/* Interactive Booking Deep-Link Trigger */}
+        <BookNowButton
+          packageName={pkg.name}
+          packagePrice={pkg.price}
+          variant="primary"
+          className="w-full sm:w-auto sm:px-8 self-start text-brand-white tracking-wide font-semibold text-sm md:text-base shadow-sm"
+        />
       </div>
     </div>
   );

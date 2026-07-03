@@ -23,7 +23,7 @@ export default function Footer() {
               <span className="text-xs font-mono ml-1">LTD</span>
             </h3>
             <p className="text-sm text-secondary">
-              Capturing moments with high-contrast, modern aesthetics.
+              Where every shot tells a story.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <FaEnvelope className="w-3.5 h-3.5 text-brand-orange" />
-                <a href="mailto:rhemavisuals@gmail.com" className="hover:text-brand-orange transition">rhemavisuals@gmail.com</a>
+                <a href="mailto:rhemavisuals@gmail.com" className="hover:text-brand-orange transition">rhemavisualsltd@gmail.com</a>
               </p>
             </div>
           </div>

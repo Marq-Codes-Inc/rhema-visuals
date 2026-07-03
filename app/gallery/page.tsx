@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import FancyboxMasonry from '@/components/FancyboxMasonry';
 import { Container } from '@/components/ui/Container';
 
-type Category = 'weddings' | 'portraits' | 'proposals' | 'commercial' | 'corporate';
+type Category = 'events' | 'portraits' | 'proposals' | 'commercial' | 'corporate';
 
 const galleryData: Record<Category, { src: string; alt: string; width: number; height: number }[]> = {
-  weddings: [
+  events: [
     { src: '/images/gallery/Wedding/wedding (1).jpg', alt: 'Bride and groom sharing a moment during the wedding ceremony', width: 1200, height: 800 },
     { src: '/images/gallery/Wedding/wedding (2).jpg', alt: 'Elegant bridal portrait showing gown details', width: 800, height: 1200 },
     { src: '/images/gallery/Wedding/wedding (3).jpg', alt: 'Newlyweds enjoying their romantic first dance', width: 1200, height: 800 },
@@ -27,6 +28,11 @@ const galleryData: Record<Category, { src: string; alt: string; width: number; h
     { src: '/images/gallery/Kukyaala/kukyaala (13).jpg', alt: 'Bride-to-be dressed in traditional attire for the Kukyaala visit', width: 800, height: 1000 },
     { src: '/images/gallery/Kukyaala/kukyaala (14).jpg', alt: 'Candid laughter during a traditional Ugandan pre-wedding introduction', width: 800, height: 1000 },
     { src: '/images/gallery/Kukyaala/kukyaala (15).jpg', alt: 'Beautiful portrait of the couple during their Kukyaala ceremony', width: 800, height: 1000 },
+    { src: '/images/gallery/Kwanjura/kwanjura (1).jpg', alt: 'Bride dressed in traditional attire for the kwanjura event', width: 800, height: 1000 },
+    { src: '/images/gallery/Kwanjura/kwanjura (2).jpg', alt: 'Bride dressed in traditional attire for the kwanjura event', width: 800, height: 1000 },
+    { src: '/images/gallery/Kwanjura/kwanjura (3).jpg', alt: 'Bride dressed in traditional attire for the kwanjura event', width: 800, height: 1000 },
+    { src: '/images/gallery/Kwanjura/kwanjura (4).jpg', alt: 'Bride dressed in traditional attire for the kwanjura event', width: 800, height: 1000 },
+    { src: '/images/gallery/Kwanjura/kwanjura (5).jpg', alt: 'Bride dressed in traditional attire for the kwanjura event', width: 800, height: 1000 },
   ],
   portraits: [
     { src: '/images/gallery/Portraits/portrait (1).jpg', alt: 'Professional studio portrait with clean, focused lighting', width: 1200, height: 800 },
@@ -55,6 +61,11 @@ const galleryData: Record<Category, { src: string; alt: string; width: number; h
     { src: '/images/gallery/Commercial/commercial (4).jpg', alt: 'Architectural photography highlighting a luxury modern home exterior', width: 1600, height: 900 },
     { src: '/images/gallery/Commercial/commercial (5).jpg', alt: 'Interior design commercial shoot of a minimalist living room', width: 1200, height: 800 },
     { src: '/images/gallery/Commercial/commercial (6).jpg', alt: 'E-commerce product lineup displayed cleanly against a white background', width: 1600, height: 900 },
+    { src: '/images/gallery/Commercial/commercial (7).jpg', alt: 'Sleek studio product photography for an electronic gadget', width: 1200, height: 800 },
+    { src: '/images/gallery/Commercial/commercial (8).jpg', alt: 'High-concept fashion lookbook imagery featuring modern apparel', width: 800, height: 1200 },
+    { src: '/images/gallery/Commercial/commercial (9).jpg', alt: 'Editorial food photography showcasing a gourmet signature dish', width: 1200, height: 800 },
+    { src: '/images/gallery/Commercial/commercial (10).jpg', alt: 'Architectural photography highlighting a luxury modern home exterior', width: 1600, height: 900 },
+    { src: '/images/gallery/Commercial/commercial (11).jpg', alt: 'Interior design commercial shoot of a minimalist living room', width: 1200, height: 800 },
   ],
   corporate: [
     { src: '/images/gallery/Corporate/corporate (1).jpg', alt: 'Professional corporate headshot of a business executive', width: 1200, height: 800 },
@@ -67,7 +78,7 @@ const galleryData: Record<Category, { src: string; alt: string; width: number; h
 };
 
 const categories: { id: Category; label: string }[] = [
-  { id: 'weddings', label: 'Weddings' },
+  { id: 'events', label: 'Events' },
   // { id: 'proposals', label: 'Proposals' },
   { id: 'portraits', label: 'Portraits' },
   { id: 'commercial', label: 'Commercial' },
@@ -75,7 +86,7 @@ const categories: { id: Category; label: string }[] = [
 ];
 
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState<Category>('weddings');
+  const [activeCategory, setActiveCategory] = useState<Category>('events');
   const currentPhotos = galleryData[activeCategory];
 
   return (
@@ -89,23 +100,55 @@ export default function GalleryPage() {
         </p>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-3 mb-12">
-        {categories.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => setActiveCategory(cat.id)}
-            className={`px-5 py-2 rounded-md text-sm font-medium transition-all ${
-              activeCategory === cat.id
-                ? 'bg-brand-orange text-black'
-                : 'bg-black/5 dark:bg-white/5 text-secondary hover:bg-black/10 dark:hover:bg-white/10'
-            }`}
-          >
-            {cat.label}
-          </button>
-        ))}
+      {/* TABS NAVIGATION */}
+      <div className="flex flex-wrap justify-center gap-2 mb-12">
+        {categories.map((cat) => {
+          const isActive = activeCategory === cat.id;
+
+          return (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`relative px-5 py-2 rounded-md text-sm font-medium transition-all duration-300 cursor-pointer ${
+                isActive
+                  ? 'text-black hover:text-black' 
+                  : 'text-secondary hover:text-brand-orange bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10'
+              }`}
+            >
+              {/* Active Tab Background Animation */}
+              {isActive && (
+                <motion.div
+                  layoutId="activeTabBackground"
+                  className="absolute inset-0 bg-brand-orange rounded-md"
+                  initial={false}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 400,
+                    damping: 30,
+                  }}
+                  style={{ zIndex: -1 }}
+                />
+              )}
+              <span className="relative z-10">{cat.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <FancyboxMasonry photos={currentPhotos} />
+      {/* GALLERY GRID */}
+      <div className="min-h-125"> 
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+          >
+            <FancyboxMasonry photos={currentPhotos} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </Container>
   );
 }

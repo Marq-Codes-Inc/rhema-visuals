@@ -135,7 +135,7 @@ export default function PackagesPage() {
           Extra Epic Services
         </h2>
         <p className="text-secondary mb-8 max-w-2xl leading-relaxed">
-          Don’t settle for mediocre events when you aim to exude excellence. Our
+          Don't settle for mediocre events when you aim to exude excellence. Our
           extra features are fairly priced to bring out the absolute best in your celebration.
         </p>
         

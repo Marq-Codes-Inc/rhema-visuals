@@ -7,7 +7,7 @@
   --color-brand-darkgray: #1A1A1A;
 }
 
-/* Explicit colour classes – bulletproof in both themes */
+/* Colour classes */
 .text-brand-black {
   color: var(--color-brand-black) !important;
 }
@@ -30,7 +30,7 @@
   --hamburger-color: #FFFFFF;
 }
 
-/* Global body adjustments – no padding-top, handled by main */
+/* Global body adjustments */
 html {
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -51,7 +51,7 @@ body {
 
 /* Smooth scrolling offset for anchor links */
 [id] {
-  scroll-margin-top: 6rem;   /* matches navbar height + some padding */
+  scroll-margin-top: 6rem;
 }
 
 /* Page transition animation */
@@ -64,9 +64,6 @@ body {
 }
 
 /* Borders */
-* {
-  border-radius: 0.375rem;
-}
 button, a, [role="button"], .rounded-full {
   border-radius: 9999px;
 }
@@ -102,7 +99,7 @@ button, a, [role="button"], .rounded-full {
   }
 }
 
-/* Fixed navbar styles – kept clean */
+/* Navbar styles */
 nav.fixed-nav {
   position: fixed !important;
   top: 0 !important;

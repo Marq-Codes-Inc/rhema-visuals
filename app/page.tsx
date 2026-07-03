@@ -27,8 +27,8 @@ export default function Home() {
               Photography & Cinematography
             </p>
           </div>
-          <p className="text-secondary max-w-xs text-sm uppercase tracking-widest border-l-2 border-brand-orange pl-4">
-            Capturing beauty.
+          <p className="text-secondary max-w-xs text-sm rounded-none uppercase tracking-widest">
+            <span className="border-b-2 border-brand-orange pb-1">Every</span> shot tells a story.
           </p>
         </div>
         <div className="overflow-hidden shadow-2xl">
@@ -69,7 +69,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Vertical Stack: Perfect for desktop side-by-side & mobile top-down layouts */}
           <div className="flex flex-col gap-8">
             {featuredPackages.map((pkg) => (
               <PackageCard key={pkg.name} package={pkg} />
