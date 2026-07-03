@@ -44,7 +44,7 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <FaEnvelope className="w-3.5 h-3.5 text-brand-orange" />
-                <a href="mailto:rhemavisuals@gmail.com" className="hover:text-brand-orange transition">rhemavisualsltd@gmail.com</a>
+                <a href="mailto:rhemavisualsltd@gmail.com" className="hover:text-brand-orange transition">rhemavisualsltd@gmail.com</a>
               </p>
             </div>
           </div>
