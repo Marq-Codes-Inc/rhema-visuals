@@ -120,7 +120,6 @@ export const allPackages: PackageType[] = [
     features: [
       "2 Videographers",
       "2 Photographers",
-      "Pre Kwanjula Photoshoot",
       "300+ Photos in a Kwanjula photobook",
       "4 Luxury Photo Boards (2A2's 2A3's)",
       "Full Day Drone Services",
