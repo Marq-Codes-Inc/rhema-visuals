@@ -3,8 +3,13 @@
 import VideoEmbed from './VideoEmbed';
 
 const videos = [
-  { id: '5OQSzduEdFM', title: 'Kukyala Highlight' }, 
+  { id: '5gBz-2_TDc4', title: 'Yvonne’s introduction Ceremony' },
+  { id: 'k4Sd1sRQaLg', title: 'Thanks Giving Ceremony' },
+  { id: 'eadQ2CCbQeM', title: 'Sofie’s Introduction' },
+  { id: 'cn4bxGCpiVk', title: 'Marion Introduces David' },
+  { id: 'bF6Ep3eyXxI', title: 'The Karamagis’ Wedding highlight' },
   { id: 'Xf7VrPq1YcQ', title: 'Thanks Giving Event' },
+  { id: '5OQSzduEdFM', title: 'Kukyala Highlight' },
 ];
 
 export default function VideoCarousel() {
