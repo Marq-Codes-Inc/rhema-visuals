@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import FancyboxMasonry from '@/components/FancyboxMasonry';
 import { Container } from '@/components/ui/Container';
@@ -17,7 +18,6 @@ const galleryData: Record<Category, { src: string; alt: string; width: number; h
     { src: '/images/gallery/Wedding/wedding (6).jpg', alt: 'Groom looking sharp in a tailored tuxedo for his portrait', width: 800, height: 1200 },
     { src: '/images/gallery/Wedding/wedding (7).jpg', alt: 'Emotional wedding party toast during the reception dinner', width: 1200, height: 800 },
     { src: '/images/gallery/Wedding/wedding (8).jpg', alt: 'Beautifully decorated head table at the wedding reception venue', width: 1600, height: 900 },
-    { src: '/images/gallery/Wedding/wedding (8).jpg', alt: 'Wide angle shot of the wedding reception venue layout', width: 1600, height: 900 },
     { src: '/images/gallery/Wedding/wedding (25).jpg', alt: 'Bride and bridesmaids sharing a laugh while getting ready', width: 800, height: 1000 },
     { src: '/images/gallery/Wedding/wedding (23).jpg', alt: 'Artistic outdoor portrait of the bride and groom at sunset', width: 800, height: 1000 },
     { src: '/images/gallery/Wedding/wedding (26).jpg', alt: 'Elegant wedding cake cutting ceremony', width: 800, height: 1000 },
@@ -79,14 +79,28 @@ const galleryData: Record<Category, { src: string; alt: string; width: number; h
 
 const categories: { id: Category; label: string }[] = [
   { id: 'events', label: 'Events' },
-  // { id: 'proposals', label: 'Proposals' },
-  { id: 'portraits', label: 'Portraits' },
-  { id: 'commercial', label: 'Commercial' },
   { id: 'corporate', label: 'Corporate' },
+  { id: 'portraits', label: 'Portrait Sessions' },
+  { id: 'commercial', label: 'Commercial' },
 ];
 
-export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState<Category>('events');
+const validCategoryIds = new Set<Category>(categories.map((c) => c.id));
+
+function GalleryContent() {
+  const searchParams = useSearchParams();
+  const initialParam = searchParams.get('category') as Category | null;
+
+  const [activeCategory, setActiveCategory] = useState<Category>(
+    initialParam && validCategoryIds.has(initialParam) ? initialParam : 'events'
+  );
+
+  useEffect(() => {
+    const param = searchParams.get('category') as Category | null;
+    if (param && validCategoryIds.has(param)) {
+      setActiveCategory(param);
+    }
+  }, [searchParams]);
+
   const currentPhotos = galleryData[activeCategory];
 
   return (
@@ -96,7 +110,7 @@ export default function GalleryPage() {
           Our <span className="text-brand-orange">Gallery</span>
         </h1>
         <p className="text-secondary max-w-2xl mx-auto">
-          Explore our work across different categories.
+          Explore our work across events, corporate productions, and portrait sessions.
         </p>
       </div>
 
@@ -111,11 +125,10 @@ export default function GalleryPage() {
               onClick={() => setActiveCategory(cat.id)}
               className={`relative px-5 py-2 rounded-md text-sm font-medium transition-all duration-300 cursor-pointer ${
                 isActive
-                  ? 'text-black hover:text-black' 
+                  ? 'text-black hover:text-black'
                   : 'text-secondary hover:text-brand-orange bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10'
               }`}
             >
-              {/* Active Tab Background Animation */}
               {isActive && (
                 <motion.div
                   layoutId="activeTabBackground"
@@ -136,7 +149,7 @@ export default function GalleryPage() {
       </div>
 
       {/* GALLERY GRID */}
-      <div className="min-h-125"> 
+      <div className="min-h-125">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -150,5 +163,13 @@ export default function GalleryPage() {
         </AnimatePresence>
       </div>
     </Container>
+  );
+}
+
+export default function GalleryPage() {
+  return (
+    <Suspense fallback={<Container className="py-20 text-center">Loading gallery...</Container>}>
+      <GalleryContent />
+    </Suspense>
   );
 }

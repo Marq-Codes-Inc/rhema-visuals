@@ -11,6 +11,7 @@ const heroImages = [
   '/images/hero/hero (3).jpg',
   '/images/hero/hero (4).jpg',
   '/images/hero/hero (5).jpg',
+  '/images/hero/hero (6).jpg',
 ];
 
 export default function Slider() {
