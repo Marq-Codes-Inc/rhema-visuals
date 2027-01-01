@@ -48,7 +48,6 @@ export default function Slider() {
       <div className="overflow-hidden shadow-2xl" ref={emblaRef}>
         <div className="flex">
           {heroImages.map((src, idx) => (
-            /* Maintained your original responsive vh heights */
             <div key={idx} className="relative flex-[0_0_100%] h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[85vh] min-w-0">
               <Image
                 src={src}
